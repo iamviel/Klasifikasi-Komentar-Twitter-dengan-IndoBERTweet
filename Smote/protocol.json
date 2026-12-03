@@ -1,0 +1,193 @@
+{
+  "suite": "indobertweet_smote_sweep",
+  "source": {
+    "suite": "indobertweet_original_sweep",
+    "run_tag": "run_01",
+    "plan_sha256": "c0ee9d5023facbdc13e0a65c7f0144bd6c20543e40bd4f201f2fd6a1eddfb922",
+    "data_path": "dataset/clean_dataset.csv",
+    "data_sha256": "c528d838ecc15865c25919853bb31ca7155f7cd46d367c4cdc4bf032a2125d83",
+    "split_directory": "outputs/indobertweet_original_sweep/E12/run_01",
+    "split_hashes": {
+      "train_original": "94b7127ce8d9d87f046151e9e9c764145b2d686e17c303f5ddf0c988c446e06d",
+      "validation_original": "37f76d90646f671c6d0282d165a96d6a1de88411353c5823d891a747ceb3f26c",
+      "test_original": "d89219171acaf0a003d8276e5a1b912b0353f9af352d7b1baa2788c359ab9ba4"
+    },
+    "rows": {
+      "train_original": 4897,
+      "validation_original": 1049,
+      "test_original": 1050
+    },
+    "class_counts": {
+      "train_original": {
+        "Neutral": 1392,
+        "Joy": 875,
+        "Anger": 783,
+        "Sad": 690,
+        "Fear": 631,
+        "Love": 526
+      },
+      "validation_original": {
+        "Neutral": 298,
+        "Joy": 187,
+        "Anger": 168,
+        "Sad": 147,
+        "Fear": 136,
+        "Love": 113
+      },
+      "test_original": {
+        "Neutral": 299,
+        "Joy": 188,
+        "Anger": 168,
+        "Sad": 148,
+        "Fear": 135,
+        "Love": 112
+      }
+    },
+    "duplicate_text_overlap": {
+      "train_original__validation_original": 3,
+      "train_original__test_original": 3,
+      "validation_original__test_original": 0
+    },
+    "backbone_directory": "model/backbone/indobertweet-base-uncased",
+    "backbone_hashes": {
+      "added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "config.json": "aad42ac5e0c6790dec18d3a27ef444834c172499c2e576596e75119fc3d23c19",
+      "pytorch_model.bin": "0458da00a6c97795f5ada15c8c430871e33b400d81a72059a5ee2f28ce272202",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer_config.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "vocab.txt": "1c492f12ad395806f313d89806ab91c5b99938c4eff7f964b1f3a414666a29b6"
+    }
+  },
+  "controls": {
+    "base_model": "indolem/indobertweet-base-uncased",
+    "model_revision": "32e28c05b47e33b6675d2670a1745c50a65e987a",
+    "max_length": 96,
+    "train_batch_size": 16,
+    "eval_batch_size": 16,
+    "gradient_accumulation_steps": 1,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "label_smoothing": 0.0,
+    "hidden_dropout": 0.1,
+    "attention_dropout": 0.1,
+    "train_seed": 42,
+    "split_seed": 42,
+    "early_stopping": false,
+    "fp16": true,
+    "bf16": false,
+    "tf32": false,
+    "gradient_checkpointing": false,
+    "dataloader_workers": 0,
+    "selection_metric": "validation_macro_f1",
+    "data_mode": "original_imbalanced",
+    "use_slang_dictionary": false,
+    "normalization_policy": "basic_cleaning_keep_slang",
+    "require_cuda": true
+  },
+  "smote": {
+    "k_neighbors": 5,
+    "seed": 42,
+    "metric": "euclidean",
+    "representation": "BERT pooler_output before classifier dropout",
+    "neighbor_reference": "initial pretrained local IndoBERTweet in eval mode",
+    "application": "train only, interpolate current pooler outputs from fixed same-class pairs during end-to-end fine-tuning",
+    "target_per_class": 1392,
+    "synthetic_rows": 3455
+  },
+  "experiments": [
+    {
+      "experiment_id": "E01",
+      "baseline_storage_id": "E01",
+      "learning_rate": 1e-05,
+      "epochs": 3,
+      "notebook": "notebook/E01_lr_1e-5_epoch_3.ipynb"
+    },
+    {
+      "experiment_id": "E02",
+      "baseline_storage_id": "E02",
+      "learning_rate": 1e-05,
+      "epochs": 5,
+      "notebook": "notebook/E02_lr_1e-5_epoch_5.ipynb"
+    },
+    {
+      "experiment_id": "E03",
+      "baseline_storage_id": "E03",
+      "learning_rate": 1e-05,
+      "epochs": 7,
+      "notebook": "notebook/E03_lr_1e-5_epoch_7.ipynb"
+    },
+    {
+      "experiment_id": "E04",
+      "baseline_storage_id": "E10",
+      "learning_rate": 1e-05,
+      "epochs": 10,
+      "notebook": "notebook/E04_lr_1e-5_epoch_10.ipynb"
+    },
+    {
+      "experiment_id": "E05",
+      "baseline_storage_id": "E04",
+      "learning_rate": 2e-05,
+      "epochs": 3,
+      "notebook": "notebook/E05_lr_2e-5_epoch_3.ipynb"
+    },
+    {
+      "experiment_id": "E06",
+      "baseline_storage_id": "E05",
+      "learning_rate": 2e-05,
+      "epochs": 5,
+      "notebook": "notebook/E06_lr_2e-5_epoch_5.ipynb"
+    },
+    {
+      "experiment_id": "E07",
+      "baseline_storage_id": "E06",
+      "learning_rate": 2e-05,
+      "epochs": 7,
+      "notebook": "notebook/E07_lr_2e-5_epoch_7.ipynb"
+    },
+    {
+      "experiment_id": "E08",
+      "baseline_storage_id": "E11",
+      "learning_rate": 2e-05,
+      "epochs": 10,
+      "notebook": "notebook/E08_lr_2e-5_epoch_10.ipynb"
+    },
+    {
+      "experiment_id": "E09",
+      "baseline_storage_id": "E07",
+      "learning_rate": 3e-05,
+      "epochs": 3,
+      "notebook": "notebook/E09_lr_3e-5_epoch_3.ipynb"
+    },
+    {
+      "experiment_id": "E10",
+      "baseline_storage_id": "E08",
+      "learning_rate": 3e-05,
+      "epochs": 5,
+      "notebook": "notebook/E10_lr_3e-5_epoch_5.ipynb"
+    },
+    {
+      "experiment_id": "E11",
+      "baseline_storage_id": "E09",
+      "learning_rate": 3e-05,
+      "epochs": 7,
+      "notebook": "notebook/E11_lr_3e-5_epoch_7.ipynb"
+    },
+    {
+      "experiment_id": "E12",
+      "baseline_storage_id": "E12",
+      "learning_rate": 3e-05,
+      "epochs": 10,
+      "notebook": "notebook/E12_lr_3e-5_epoch_10.ipynb"
+    }
+  ],
+  "primary_selection_metric": "validation_macro_f1",
+  "selection_tie_break": "ascending experiment_id",
+  "total_budget_epochs": 75,
+  "evaluation_status": "exploratory_historical_test"
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Klasifikasi emosi komentar Twitter berbahasa Indonesia menggunakan IndoBERTweet.">
+  <title>Klasifikasi Emosi Menggunakan IndoBERTweet</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <h1>Klasifikasi Emosi Menggunakan <span>IndoBERTweet</span></h1>
+      <div class="nav-line">
+        <nav class="tabs" role="tablist" aria-label="Halaman">
+          <button id="tab-detect" class="tab" type="button" role="tab" aria-controls="detect-view" aria-selected="true">Klasifikasi</button>
+          <button id="tab-evaluate" class="tab" type="button" role="tab" aria-controls="evaluate-view" aria-selected="false" tabindex="-1">Evaluasi model</button>
+        </nav>
+        <span id="active-model" class="model-info"></span>
+      </div>
+    </header>
+
+    <section id="detect-view" role="tabpanel" aria-labelledby="tab-detect">
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <h2 id="input-title">Input komentar</h2>
+          <form id="prediction-form">
+            <fieldset class="mode-switch"><legend class="sr-only">Sumber komentar</legend>
+              <label><input type="radio" name="mode" value="text" checked><span>Tulis teks</span></label>
+              <label><input type="radio" name="mode" value="file"><span>Unggah file</span></label>
+            </fieldset>
+            <div id="text-pane">
+              <label class="sr-only" for="text-input">Teks komentar</label>
+              <textarea id="text-input" rows="5" placeholder="Tulis atau tempel komentar di sini." aria-describedby="text-hint text-count"></textarea>
+              <p class="input-help" id="text-hint">Tekan <kbd>Enter</kbd> untuk memulai komentar berikutnya. Satu komentar boleh berisi beberapa kalimat.</p>
+              <p class="input-meta" id="text-count">0 komentar</p>
+            </div>
+            <div id="file-pane" hidden>
+              <label class="file-picker" id="drop-zone"><input id="file-input" type="file" accept=".csv,.tsv,.txt">
+                <strong id="file-title">Pilih atau letakkan file di sini</strong>
+                <span>CSV, TSV, TXT · maks. 5 MB</span>
+              </label>
+              <p class="input-help">CSV atau TSV cukup satu kolom dengan judul opsional <strong>komentar</strong>. Untuk TXT, pisahkan komentar dengan Enter.</p>
+              <p id="file-count" class="input-meta" aria-live="polite"></p>
+            </div>
+            <div class="form-actions">
+              <button id="clear-input" type="button" class="secondary-button" disabled>Kosongkan</button>
+              <button id="classify-button" type="submit" class="primary-button">Klasifikasikan</button>
+            </div>
+            <div id="progress-box" class="progress-box" hidden><p id="progress-text" role="status"></p><progress id="progress" aria-label="Progres klasifikasi"></progress></div>
+            <p id="error" class="error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section class="panel distribution-panel" aria-labelledby="distribution-title">
+          <div class="panel-heading"><h2 id="distribution-title">Distribusi emosi</h2><span id="distribution-total" class="panel-meta">0 terklasifikasi</span></div>
+          <div id="distribution-bars" class="distribution-bars" aria-label="Jumlah dan persentase prediksi untuk enam emosi"></div>
+          <div class="distribution-foot"><span>Emosi terbanyak</span><strong id="dominant">—</strong></div>
+        </section>
+      </div>
+
+      <section id="results-section" class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-heading results-heading">
+          <div><h2 id="results-title">Hasil klasifikasi</h2><p id="run-caption" class="panel-meta" aria-live="polite"></p></div>
+          <div class="download-actions" id="exports" hidden>
+            <button id="download-json" type="button" class="text-button">Unduh JSON</button>
+            <button id="download-csv" type="button" class="secondary-button">Unduh CSV</button>
+          </div>
+        </div>
+        <div id="result-toolbar" class="toolbar" hidden>
+          <label>Tampilkan<select id="result-filter" aria-label="Filter hasil"></select></label>
+          <label>Urutkan<select id="result-sort"><option value="input">Urutan input</option><option value="confidence">Keyakinan terendah</option></select></label>
+        </div>
+        <div class="table-scroll"><table class="results-table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Komentar</th><th scope="col">Emosi terprediksi</th><th scope="col" class="numeric">Keyakinan model</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table></div>
+        <p id="empty-results" class="empty-state">Belum ada hasil klasifikasi.</p>
+        <div class="table-foot" id="table-foot" hidden>
+          <p class="panel-meta">Klik komentar untuk melihat skor keenam emosi.</p>
+          <div class="pager" id="pager" hidden><button type="button" id="previous" aria-label="Halaman sebelumnya">Sebelumnya</button><span id="page-info"></span><button type="button" id="next" aria-label="Halaman berikutnya">Berikutnya</button></div>
+        </div>
+      </section>
+
+      <details class="notes" id="history" hidden><summary>Riwayat sesi</summary><div class="notes-content">
+        <div class="panel-heading"><p id="history-caption" class="panel-meta"></p><button id="clear-history" class="text-button" type="button">Hapus riwayat</button></div>
+        <ul id="history-list" class="history-list"></ul>
+      </div></details>
+    </section>
+
+    <section id="evaluate-view" role="tabpanel" aria-labelledby="tab-evaluate" hidden>
+      <div class="evaluation-heading"><h2>Evaluasi model skripsi</h2><p id="eval-description" class="panel-meta"></p></div>
+      <p id="evaluation-error" class="error" role="alert" hidden></p>
+      <div class="metric-grid evaluation-cards" id="test-metrics"></div>
+      <div class="evaluation-layout">
+        <section class="panel"><div class="panel-heading"><h3>Konfigurasi hyperparameter</h3><span class="panel-meta" id="grid-caption">Macro F1 validasi</span></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">ID</th><th scope="col">Learning rate</th><th scope="col">Epoch</th><th scope="col">Checkpoint¹</th><th scope="col" class="numeric">Data asli</th><th scope="col" class="numeric" id="smote-heading">SMOTE penuh</th></tr></thead><tbody id="experiment-rows"></tbody></table></div>
+          <p class="panel-meta note-line">¹ Epoch terbaik pada data asli.</p>
+        </section>
+        <section class="panel"><div class="panel-heading"><h3>F1 per kelas</h3><span class="panel-meta">Data uji</span></div><div id="class-bars" class="distribution-bars"></div></section>
+      </div>
+      <details class="notes"><summary>Rincian evaluasi</summary><dl class="notes-content">
+        <div><dt>Pembagian data</dt><dd id="split-description"></dd></div><div><dt>Konfigurasi inferensi</dt><dd id="selection-description"></dd></div><div><dt>Batas evaluasi</dt><dd id="limitations"></dd></div>
+      </dl></details>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="panel-heading"><h2 id="detail-title">Rincian komentar</h2><form method="dialog"><button class="secondary-button" type="submit" autofocus>Tutup</button></form></div>
+    <p id="detail-text" class="detail-text"></p>
+    <div class="detail-metrics"><div><span>Prediksi</span><strong id="detail-label"></strong></div><div><span>Emosi urutan kedua</span><strong id="detail-runner"></strong></div><div><span>Selisih dua skor teratas</span><strong id="detail-margin"></strong></div></div>
+    <h3>Skor untuk setiap emosi</h3><div class="distribution-bars" id="detail-bars"></div>
+    <p class="panel-meta" id="detail-note"></p>
+  </dialog>
+</body>
+</html>

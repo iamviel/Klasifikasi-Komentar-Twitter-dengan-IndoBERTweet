@@ -1,0 +1,6 @@
+* text=auto
+
+# Hash penelitian mencakup akhir baris kedua manifest historis.
+/Original/experiment_plan.json -text whitespace=cr-at-eol
+/Smote/protocol.json -text whitespace=cr-at-eol
+*.cmd text eol=crlf

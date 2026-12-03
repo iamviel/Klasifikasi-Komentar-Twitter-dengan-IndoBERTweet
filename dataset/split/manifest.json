@@ -1,0 +1,38 @@
+{
+  "split_hashes": {
+    "train_original": "94b7127ce8d9d87f046151e9e9c764145b2d686e17c303f5ddf0c988c446e06d",
+    "validation_original": "37f76d90646f671c6d0282d165a96d6a1de88411353c5823d891a747ceb3f26c",
+    "test_original": "d89219171acaf0a003d8276e5a1b912b0353f9af352d7b1baa2788c359ab9ba4"
+  },
+  "rows": {
+    "train_original": 4897,
+    "validation_original": 1049,
+    "test_original": 1050
+  },
+  "class_counts": {
+    "train_original": {
+      "Neutral": 1392,
+      "Joy": 875,
+      "Anger": 783,
+      "Sad": 690,
+      "Fear": 631,
+      "Love": 526
+    },
+    "validation_original": {
+      "Neutral": 298,
+      "Joy": 187,
+      "Anger": 168,
+      "Sad": 147,
+      "Fear": 136,
+      "Love": 113
+    },
+    "test_original": {
+      "Neutral": 299,
+      "Joy": 188,
+      "Anger": 168,
+      "Sad": 148,
+      "Fear": 135,
+      "Love": 112
+    }
+  }
+}

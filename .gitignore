@@ -1,0 +1,21 @@
+/venv/
+/.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+*.log
+
+# Data mentah, bobot, dan artefak penelitian tersedia di proyek lokal.
+/dataset/*
+!/dataset/split/
+/dataset/split/*
+!/dataset/split/manifest.json
+/model/
+/Smote/prepared/
+/arsip/
+**/outputs/
+/analisis/perbandingan/*/
+!/analisis/perbandingan/notebook/
+
+.env
+.env.*

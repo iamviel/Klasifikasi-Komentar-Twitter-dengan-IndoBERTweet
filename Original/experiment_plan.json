@@ -1,0 +1,153 @@
+{
+  "suite": "indobertweet_original_sweep",
+  "data_mode": "original_imbalanced",
+  "augmentation": false,
+  "resampling": "none",
+  "normalization_policy": "basic_cleaning_keep_slang",
+  "use_slang_dictionary": false,
+  "data_path": "dataset/clean_dataset.csv",
+  "data_sha256": "c528d838ecc15865c25919853bb31ca7155f7cd46d367c4cdc4bf032a2125d83",
+  "rows": 6996,
+  "split_rows": {
+    "train_original": 4897,
+    "validation_original": 1049,
+    "test_original": 1050
+  },
+  "class_counts": {
+    "Neutral": 1989,
+    "Joy": 1250,
+    "Anger": 1119,
+    "Sad": 985,
+    "Fear": 902,
+    "Love": 751
+  },
+  "controls": {
+    "base_model": "indolem/indobertweet-base-uncased",
+    "model_revision": "32e28c05b47e33b6675d2670a1745c50a65e987a",
+    "max_length": 96,
+    "train_batch_size": 16,
+    "eval_batch_size": 16,
+    "gradient_accumulation_steps": 1,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "label_smoothing": 0.0,
+    "hidden_dropout": 0.1,
+    "attention_dropout": 0.1,
+    "train_seed": 42,
+    "split_seed": 42,
+    "early_stopping": false,
+    "fp16": true,
+    "bf16": false,
+    "tf32": false,
+    "gradient_checkpointing": false,
+    "dataloader_workers": 0,
+    "selection_metric": "validation_macro_f1",
+    "data_mode": "original_imbalanced",
+    "use_slang_dictionary": false,
+    "normalization_policy": "basic_cleaning_keep_slang",
+    "require_cuda": true
+  },
+  "experiments": [
+    {
+      "experiment_id": "E01",
+      "storage_experiment_id": "E01",
+      "learning_rate": 1e-05,
+      "epochs": 3,
+      "notebook": "notebook/hyperparameter_tuning/E01_lr_1e-5_epoch_3.ipynb"
+    },
+    {
+      "experiment_id": "E02",
+      "storage_experiment_id": "E02",
+      "learning_rate": 1e-05,
+      "epochs": 5,
+      "notebook": "notebook/hyperparameter_tuning/E02_lr_1e-5_epoch_5.ipynb"
+    },
+    {
+      "experiment_id": "E03",
+      "storage_experiment_id": "E03",
+      "learning_rate": 1e-05,
+      "epochs": 7,
+      "notebook": "notebook/hyperparameter_tuning/E03_lr_1e-5_epoch_7.ipynb"
+    },
+    {
+      "experiment_id": "E04",
+      "storage_experiment_id": "E10",
+      "learning_rate": 1e-05,
+      "epochs": 10,
+      "notebook": "notebook/hyperparameter_tuning/E04_lr_1e-5_epoch_10.ipynb"
+    },
+    {
+      "experiment_id": "E05",
+      "storage_experiment_id": "E04",
+      "learning_rate": 2e-05,
+      "epochs": 3,
+      "notebook": "notebook/hyperparameter_tuning/E05_lr_2e-5_epoch_3.ipynb"
+    },
+    {
+      "experiment_id": "E06",
+      "storage_experiment_id": "E05",
+      "learning_rate": 2e-05,
+      "epochs": 5,
+      "notebook": "notebook/hyperparameter_tuning/E06_lr_2e-5_epoch_5.ipynb"
+    },
+    {
+      "experiment_id": "E07",
+      "storage_experiment_id": "E06",
+      "learning_rate": 2e-05,
+      "epochs": 7,
+      "notebook": "notebook/hyperparameter_tuning/E07_lr_2e-5_epoch_7.ipynb"
+    },
+    {
+      "experiment_id": "E08",
+      "storage_experiment_id": "E11",
+      "learning_rate": 2e-05,
+      "epochs": 10,
+      "notebook": "notebook/hyperparameter_tuning/E08_lr_2e-5_epoch_10.ipynb"
+    },
+    {
+      "experiment_id": "E09",
+      "storage_experiment_id": "E07",
+      "learning_rate": 3e-05,
+      "epochs": 3,
+      "notebook": "notebook/hyperparameter_tuning/E09_lr_3e-5_epoch_3.ipynb"
+    },
+    {
+      "experiment_id": "E10",
+      "storage_experiment_id": "E08",
+      "learning_rate": 3e-05,
+      "epochs": 5,
+      "notebook": "notebook/hyperparameter_tuning/E10_lr_3e-5_epoch_5.ipynb"
+    },
+    {
+      "experiment_id": "E11",
+      "storage_experiment_id": "E09",
+      "learning_rate": 3e-05,
+      "epochs": 7,
+      "notebook": "notebook/hyperparameter_tuning/E11_lr_3e-5_epoch_7.ipynb"
+    },
+    {
+      "experiment_id": "E12",
+      "storage_experiment_id": "E12",
+      "learning_rate": 3e-05,
+      "epochs": 10,
+      "notebook": "notebook/hyperparameter_tuning/E12_lr_3e-5_epoch_10.ipynb"
+    }
+  ],
+  "reference_experiment": "E06",
+  "primary_selection_metric": "validation_macro_f1",
+  "total_budget_epochs": 75,
+  "historical_augmented_suite": "indobertweet_augmented_sweep",
+  "limitations": [
+    "one seed",
+    "historical content previously seen in development; audit duplicate text overlap",
+    "epoch budget changes the linear learning-rate schedule"
+  ],
+  "experiment_numbering": "notebook_filename_order",
+  "storage_id_policy": "keep_internal_training_ids_and_existing_result_directories"
+}

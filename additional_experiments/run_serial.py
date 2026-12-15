@@ -1,5 +1,6 @@
 """Antrian opsional. Tanpa --latih, hanya tampilkan daftar eksperimen."""
 import argparse
+import asyncio
 from pathlib import Path
 import re
 import sys
@@ -19,6 +20,9 @@ def main():
     root = Path(__file__).resolve().parents[1]
     if args.latih and Path(sys.prefix).resolve() != (root / "venv").resolve():
         parser.error("Jalankan dengan venv proyek ini. Lihat README.md untuk perintahnya.")
+    if sys.platform == "win32":
+        # Jupyter memakai add_reader untuk komunikasi dan penutupan kernel.
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     folder = root / args.metode
     daftar = sorted((folder / "notebook").glob("E*.ipynb"))
     if len(daftar) != 12:

@@ -1,0 +1,49 @@
+{
+  "data_mode": "original_train_smote",
+  "resampling": "representation_smote_train_only",
+  "source_sha256": "c528d838ecc15865c25919853bb31ca7155f7cd46d367c4cdc4bf032a2125d83",
+  "split_hashes": {
+    "train_original": "94b7127ce8d9d87f046151e9e9c764145b2d686e17c303f5ddf0c988c446e06d",
+    "validation_original": "37f76d90646f671c6d0282d165a96d6a1de88411353c5823d891a747ceb3f26c",
+    "test_original": "d89219171acaf0a003d8276e5a1b912b0353f9af352d7b1baa2788c359ab9ba4"
+  },
+  "backbone_hashes": {
+    "added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "config.json": "aad42ac5e0c6790dec18d3a27ef444834c172499c2e576596e75119fc3d23c19",
+    "pytorch_model.bin": "0458da00a6c97795f5ada15c8c430871e33b400d81a72059a5ee2f28ce272202",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer_config.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "vocab.txt": "1c492f12ad395806f313d89806ab91c5b99938c4eff7f964b1f3a414666a29b6"
+  },
+  "duplicate_text_overlap": {
+    "train_original__validation_original": 3,
+    "train_original__test_original": 3,
+    "validation_original__test_original": 0
+  },
+  "train_rows_original": 4897,
+  "train_rows_smote": 8352,
+  "validation_rows": 1049,
+  "test_rows": 1050,
+  "class_counts_before": {
+    "Anger": 783,
+    "Fear": 631,
+    "Joy": 875,
+    "Love": 526,
+    "Neutral": 1392,
+    "Sad": 690
+  },
+  "class_counts_after": {
+    "Anger": 1392,
+    "Fear": 1392,
+    "Joy": 1392,
+    "Love": 1392,
+    "Neutral": 1392,
+    "Sad": 1392
+  },
+  "synthetic_rows": 3455,
+  "k_neighbors": 5,
+  "seed": 42,
+  "pair_manifest_sha256": "6dedbb43bb1afd8ed8f18e7e8a2be655b33b3ce36c9d51c23300890279dcd1a7",
+  "protocol_sha256": "85098ce3613f197ff101bc38bbcd3bbcdae55beba390f9470a5cd2531c0dbf71",
+  "preparation_code_sha256": "3c93cd299a6a41fec7d11f46e31c2d5f3fff2234841872097a2616bfe42bcda4"
+}
